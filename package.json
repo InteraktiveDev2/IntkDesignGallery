@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Interaktive Design Gallery — searchable cross-faceted gallery of 2,600+ design systems",
+  "description": "Interaktive Design Gallery — searchable cross-faceted gallery of 30,000+ design references",
   "engines": {
     "node": "22.x"
   },

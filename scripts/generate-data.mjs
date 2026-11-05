@@ -105,7 +105,9 @@ for (const line of raw.split('\n')) {
   if (!name) { skippedNoName++; continue; }
   if (!imageUrl) { skippedNoImage++; continue; }
 
-  const palette = parsePalette(rec.colors_hex);
+  // The gallery only renders a handful of swatches; cap the palette so the
+  // payload stays small when the library grows past 20k records.
+  const palette = parsePalette(rec.colors_hex).slice(0, 10);
 
   designs.push({
     id,
@@ -127,8 +129,8 @@ for (const line of raw.split('\n')) {
     designType: (rec.design_type ?? '').toString().trim(),
     designStyles: splitList(rec.design_styles, ';'),
     theme: normalizeTheme(rec.theme),
-    tags: splitList(rec.tags, ';'),
-    fonts: splitList(rec.fonts, ';'),
+    tags: splitList(rec.tags, ';').slice(0, 12),
+    fonts: splitList(rec.fonts, ';').slice(0, 4),
     colorCount: palette.length || toNumber(rec.color_count),
     palette,
     primary: (rec.color_primary ?? '').toString().trim().toLowerCase(),
@@ -136,7 +138,7 @@ for (const line of raw.split('\n')) {
     components: toNumber(rec.components_count),
     dos: toNumber(rec.dos_count),
     donts: toNumber(rec.donts_count),
-    description: (rec.description ?? '').toString().trim(),
+    description: (rec.description ?? '').toString().trim().slice(0, 320),
     hasMd: rec.has_design_md === 'yes',
   });
 }

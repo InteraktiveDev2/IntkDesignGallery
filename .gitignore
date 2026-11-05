@@ -7,6 +7,10 @@ public/data/
 # Binary export of the dataset — regenerable, not needed by the build
 Data/*.db
 
+# Raw scrape output + local backups — regenerable from the canonical library
+Data/raw/
+Data/*.backup-*
+
 # Agent tooling metadata
 .atl/
 
