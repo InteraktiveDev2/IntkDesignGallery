@@ -39,7 +39,7 @@ export function SearchField({
         onChange={(event) => onChange(event.target.value)}
         placeholder={
           isHero
-            ? 'Buscar por nombre, estilo, industria, tipografía…'
+            ? 'Buscar por nombre, estilo, rubro, tipografía…'
             : 'Buscar sistemas de diseño…'
         }
         autoComplete="off"

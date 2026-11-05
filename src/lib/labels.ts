@@ -17,21 +17,62 @@ export const DENSITY_LABELS: Record<string, string> = {
 export const BIZ_LABELS: Record<string, string> = {
   ai: 'IA',
   agency: 'Agencia',
+  architecture: 'Arquitectura',
+  automotive: 'Automotriz',
+  beauty: 'Belleza',
   crypto: 'Cripto',
   design: 'Diseño',
   devtools: 'DevTools',
   ecommerce: 'E-commerce',
   education: 'Educación',
+  energy: 'Energía',
+  entertainment: 'Entretenimiento',
+  fashion: 'Moda',
   fintech: 'Fintech',
+  fitness: 'Fitness',
   food: 'Gastronomía',
   gaming: 'Gaming',
   health: 'Salud',
+  hospitality: 'Hotelería',
+  legal: 'Legal',
+  logistics: 'Logística',
+  manufacturing: 'Manufactura',
   media: 'Media',
+  nonprofit: 'Sin fines de lucro',
   other: 'Otro',
   productivity: 'Productividad',
   realestate: 'Inmobiliaria',
+  retail: 'Retail',
   saas: 'SaaS',
+  sports: 'Deportes',
+  technology: 'Tecnología',
   travel: 'Viajes',
+};
+
+/** Human labels for the controlled design-style vocabulary. */
+export const STYLE_LABELS: Record<string, string> = {
+  'minimal-swiss': 'Minimal / Swiss',
+  editorial: 'Editorial',
+  'dark-cinematic': 'Dark cinematográfico',
+  'gradient-mesh': 'Gradientes / Mesh',
+  glassmorphism: 'Glassmorphism',
+  brutalist: 'Brutalista',
+  neubrutalism: 'Neobrutalista',
+  'retro-vintage': 'Retro / Vintage',
+  'playful-colorful': 'Colorido / Lúdico',
+  'luxury-premium': 'Lujo / Premium',
+  'technical-terminal': 'Técnico / Terminal',
+  'organic-soft': 'Orgánico / Suave',
+  typographic: 'Tipográfico',
+  monochrome: 'Monocromo',
+  '3d-immersive': '3D / Inmersivo',
+  'motion-heavy': 'Motion / Animación',
+  'illustration-led': 'Ilustración',
+  'photo-led': 'Fotografía',
+  collage: 'Collage',
+  'bento-grid': 'Bento / Grilla',
+  y2k: 'Y2K',
+  'art-deco': 'Art Déco',
 };
 
 const SOURCE_LABELS: Record<string, string> = {
@@ -42,6 +83,13 @@ const SOURCE_LABELS: Record<string, string> = {
   webdesignhot: 'WebDesignHot',
   'shadcn.io': 'shadcn.io',
   'getmd.design': 'getmd.design',
+  siteinspire: 'siteinspire',
+  landbook: 'Land-book',
+  lapa: 'Lapa Ninja',
+  httpster: 'Httpster',
+  minimalgallery: 'Minimal Gallery',
+  saaslandingpage: 'SaaS Landing Page',
+  'ecomm-design': 'Ecomm Design',
 };
 
 export const FAMILY_LABELS: Record<ColorFamily, string> = {
@@ -74,6 +122,19 @@ export type FacetId =
   | 'densities'
   | 'buckets';
 
+/** Spanish titles for each facet group, shared by panel, chips and search. */
+export const FACET_LABELS: Record<FacetId, string> = {
+  industries: 'Rubros',
+  styles: 'Estilos de diseño',
+  types: 'Tipos de negocio',
+  themes: 'Tema',
+  sources: 'Origen del registro',
+  fonts: 'Tipografías',
+  families: 'Familia de color',
+  densities: 'Densidad',
+  buckets: 'Tamaño de paleta',
+};
+
 /** Human label for a facet value; unmapped identifiers (styles, fonts) stay as-is. */
 export function facetLabel(facet: FacetId, value: string): string {
   switch (facet) {
@@ -91,6 +152,7 @@ export function facetLabel(facet: FacetId, value: string): string {
     case 'buckets':
       return BUCKET_LABELS[value] ?? value;
     case 'styles':
+      return STYLE_LABELS[value] ?? value;
     case 'fonts':
       return value;
   }

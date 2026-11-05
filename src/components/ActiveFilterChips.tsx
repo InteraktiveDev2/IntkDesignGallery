@@ -1,5 +1,5 @@
 import type { FilterState, ListFacet } from '../lib/filters';
-import { facetLabel } from '../lib/labels';
+import { FACET_LABELS, facetLabel } from '../lib/labels';
 import { CloseIcon } from './icons';
 
 interface ActiveFilterChipsProps {
@@ -36,13 +36,16 @@ export function ActiveFilterChips({
       {state.hasWebsite && <Chip label="Con sitio web" onRemove={onRemoveWebsite} />}
 
       {facets.flatMap((facet) =>
-        state.facets[facet].map((value) => (
-          <Chip
-            key={`${facet}:${value}`}
-            label={facetLabel(facet, value)}
-            onRemove={() => onRemoveValue(facet, value)}
-          />
-        )),
+        state.facets[facet].map((value) => {
+          const label = `${FACET_LABELS[facet]}: ${facetLabel(facet, value)}`;
+          return (
+            <Chip
+              key={`${facet}:${value}`}
+              label={label}
+              onRemove={() => onRemoveValue(facet, value)}
+            />
+          );
+        }),
       )}
 
       <button

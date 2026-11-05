@@ -101,7 +101,12 @@ export function useGallery(items: readonly IndexedDesign[]): Gallery {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const setQuery = useCallback((q: string) => setState((s) => ({ ...s, q })), []);
+  // Canonicalize whitespace-only queries to '' so a stray "   " can never
+  // leave the gallery in a hidden "filtered" state. Internal spaces kept.
+  const setQuery = useCallback(
+    (q: string) => setState((s) => ({ ...s, q: q.trim() ? q : '' })),
+    [],
+  );
   const setSort = useCallback((sort: SortKey) => setState((s) => ({ ...s, sort })), []);
 
   const setFacet = useCallback((facet: ListFacet, values: string[]) => {

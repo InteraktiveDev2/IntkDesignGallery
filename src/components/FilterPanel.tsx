@@ -1,17 +1,18 @@
 import type { FacetCounts, ListFacet } from '../lib/filters';
 import type { FilterState } from '../lib/filters';
+import { FACET_LABELS } from '../lib/labels';
 import { FacetGroup } from './FacetGroup';
 
-const FACET_META: readonly { id: ListFacet; label: string; dots?: boolean; searchable?: boolean }[] = [
-  { id: 'types', label: 'Tipos de negocio' },
-  { id: 'styles', label: 'Estilos de diseño' },
-  { id: 'themes', label: 'Tema' },
-  { id: 'sources', label: 'Origen del registro' },
-  { id: 'industries', label: 'Industrias', searchable: true },
-  { id: 'fonts', label: 'Tipografías', searchable: true },
-  { id: 'families', label: 'Familia de color', dots: true },
-  { id: 'densities', label: 'Densidad' },
-  { id: 'buckets', label: 'Tamaño de paleta' },
+const FACET_META: readonly { id: ListFacet; dots?: boolean; searchable?: boolean }[] = [
+  { id: 'industries', searchable: true },
+  { id: 'styles', searchable: true },
+  { id: 'types', searchable: true },
+  { id: 'themes' },
+  { id: 'sources', searchable: true },
+  { id: 'fonts', searchable: true },
+  { id: 'families', dots: true },
+  { id: 'densities' },
+  { id: 'buckets' },
 ];
 
 interface FilterPanelProps {
@@ -49,7 +50,7 @@ export function FilterPanel({
         <FacetGroup
           key={meta.id}
           facet={meta.id}
-          label={meta.label}
+          label={FACET_LABELS[meta.id]}
           counts={counts[meta.id]}
           selected={state.facets[meta.id]}
           onToggle={(value) => onToggleFacet(meta.id, value)}

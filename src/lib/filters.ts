@@ -1,9 +1,16 @@
 import type { Design } from '../types';
 import { dominantColorFamily, type ColorFamily } from './color';
+import { facetLabel } from './labels';
 import { normalizeText } from './text';
 
 /** Page size for the "Cargar más" pagination. */
 export const PAGE_SIZE = 48;
+
+/**
+ * Shared 'es' collator for every name-like comparison (sorts, ties, facet
+ * option labels). Creating one per comparison was the sort hot path.
+ */
+const NAME_COLLATOR = new Intl.Collator('es', { sensitivity: 'base' });
 
 /** Design + values derived once after fetch (never recomputed per render). */
 export interface IndexedDesign extends Design {
@@ -69,7 +76,7 @@ export function defaultFilterState(): FilterState {
 
 export function isDefaultState(s: FilterState): boolean {
   return (
-    !s.q &&
+    !s.q.trim() &&
     !s.hasMd &&
     !s.hasWebsite &&
     LIST_FACETS.every((f) => s.facets[f].length === 0)
@@ -84,6 +91,9 @@ function firstAltUrl(altUrls: string): string {
 /** Build the per-record search index and derived facet values, once. */
 export function indexDesigns(designs: readonly Design[]): IndexedDesign[] {
   return designs.map((d) => {
+    const colorFamily = dominantColorFamily(d.palette);
+    // Computed once per record here; never recomputed per render. Raw values
+    // plus Spanish facet labels so queries like "oscuro" or "violeta" match.
     const haystack = normalizeText(
       [
         d.name,
@@ -97,10 +107,22 @@ export function indexDesigns(designs: readonly Design[]): IndexedDesign[] {
         d.businessTypes.join(' '),
         d.source,
         d.website,
+        d.theme,
+        d.density,
+        colorFamily,
+        d.sources.join(' '),
+        facetLabel('industries', d.industry),
+        facetLabel('themes', d.theme),
+        facetLabel('densities', d.density),
+        facetLabel('families', colorFamily),
+        ...d.businessTypes.map((v) => facetLabel('types', v)),
+        ...d.designStyles.map((v) => facetLabel('styles', v)),
+        ...d.sources.map((v) => facetLabel('sources', v)),
+        facetLabel('sources', d.source),
       ].join(' \u0000 '),
     );
     const link = d.url || firstAltUrl(d.altUrls) || d.website;
-    return { ...d, haystack, colorFamily: dominantColorFamily(d.palette), link };
+    return { ...d, haystack, colorFamily, link };
   });
 }
 
@@ -240,7 +262,13 @@ export function applyFilters(
     for (const value of selected) if (!map.has(value)) map.set(value, 0);
     facets[facet] = [...map.entries()]
       .map(([value, count]) => ({ value, count }))
-      .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value, 'es'));
+      // Tie-break on the visible label (raw values like "dark" or "3d-immersive"
+      // do not order the same way as "Oscuro" / "3D / Inmersivo").
+      .sort(
+        (a, b) =>
+          b.count - a.count ||
+          NAME_COLLATOR.compare(facetLabel(facet, a.value), facetLabel(facet, b.value)),
+      );
   }
 
   return { results, counts: facets };
@@ -273,7 +301,7 @@ function tokenMatches(haystack: string, token: string): boolean {
 /** Sort per the toolbar options. Default and ties fall back to name A–Z ('es' locale). */
 export function sortResults(items: IndexedDesign[], sort: SortKey): IndexedDesign[] {
   const byName = (a: IndexedDesign, b: IndexedDesign) =>
-    a.name.localeCompare(b.name, 'es', { sensitivity: 'base' });
+    NAME_COLLATOR.compare(a.name, b.name);
 
   const sorted = [...items];
   switch (sort) {

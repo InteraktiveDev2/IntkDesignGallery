@@ -22,7 +22,7 @@ function buildChips(d: IndexedDesign): { chips: Chip[]; extra: number } {
   const styles = d.designStyles.slice(0, MAX_STYLES);
   const chips = [
     ...types.map((v) => ({ key: `t:${v}`, label: facetLabel('types', v) })),
-    ...styles.map((v) => ({ key: `s:${v}`, label: v })),
+    ...styles.map((v) => ({ key: `s:${v}`, label: facetLabel('styles', v) })),
   ];
   const extra =
     d.businessTypes.length - types.length + (d.designStyles.length - styles.length);

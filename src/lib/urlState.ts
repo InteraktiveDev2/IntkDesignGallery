@@ -29,7 +29,9 @@ export function parseHash(hash: string): FilterState {
   const params = new URLSearchParams(hash.replace(/^#/, ''));
   const state = defaultFilterState();
 
-  state.q = params.get('q') ?? '';
+  // Trim q so a whitespace-only query never reaches the UI as an active
+  // filter (chips and isDefaultState both key off the trimmed value).
+  state.q = (params.get('q') ?? '').trim();
 
   const sort = params.get('sort');
   if (sort && SORT_KEYS.includes(sort)) state.sort = sort as SortKey;

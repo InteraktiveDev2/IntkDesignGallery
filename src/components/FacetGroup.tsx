@@ -42,12 +42,18 @@ export function FacetGroup({
   const filtered = useMemo(() => {
     if (!text.trim()) return visible;
     const needle = normalizeText(text.trim());
-    return visible.filter((c) => normalizeText(facetLabel(facet, c.value)).includes(needle));
+    return visible.filter(
+      (c) =>
+        normalizeText(facetLabel(facet, c.value)).includes(needle) ||
+        normalizeText(c.value).includes(needle),
+    );
   }, [visible, text, facet]);
 
-  const shown = expanded ? filtered : filtered.slice(0, COLLAPSED_LIMIT);
-  const canExpand = visible.length > COLLAPSED_LIMIT;
-  const showSearch = searchable && expanded && visible.length > SEARCH_THRESHOLD;
+  const searching = text.trim() !== '';
+  // While typing show every match; otherwise respect the collapse toggle.
+  const shown = searching || expanded ? filtered : filtered.slice(0, COLLAPSED_LIMIT);
+  const canExpand = filtered.length > COLLAPSED_LIMIT;
+  const showSearch = searchable && visible.length > SEARCH_THRESHOLD;
 
   return (
     <section className="border-b border-line/60 py-4 last:border-b-0">
@@ -110,7 +116,7 @@ export function FacetGroup({
         })}
       </ul>
 
-      {canExpand && (
+      {canExpand && !searching && (
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
@@ -118,7 +124,7 @@ export function FacetGroup({
           className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-primary
                      transition-colors duration-200 hover:text-ink-secondary"
         >
-          {expanded ? 'Ver menos' : `Ver todos (${visible.length.toLocaleString('es')})`}
+          {expanded ? 'Ver menos' : `Ver todos (${formatCount(filtered.length)})`}
           <ChevronIcon className={`size-3.5 transition-transform duration-200 ${expanded ? 'rotate-180' : ''}`} />
         </button>
       )}
