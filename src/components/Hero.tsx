@@ -89,7 +89,7 @@ export function Hero({ query, onQueryChange, searchRef }: HeroProps) {
         >
           <span
             className="bg-clip-text text-transparent"
-            style={{ backgroundImage: 'linear-gradient(90deg, #1d928a, #7b5ea7, #e8a0b0)' }}
+            style={{ backgroundImage: 'linear-gradient(90deg, #7c3aed, #a855f7, #e879f9)' }}
           >
             Interaktive Design.md Gallery
           </span>

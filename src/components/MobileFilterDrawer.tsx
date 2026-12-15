@@ -87,7 +87,7 @@ export function MobileFilterDrawer({
         aria-modal="true"
         aria-label="Filtros de la galería"
         className="animate-drawer-in absolute inset-y-0 left-0 flex w-[min(360px,92vw)] flex-col
-                   border-r border-line bg-card"
+                   border-r border-primary/60 bg-card neon-glow"
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <h2 className="font-display text-lg font-semibold tracking-display text-ink">

@@ -1,7 +1,23 @@
-import { memo, type ReactNode } from 'react';
+import { memo, useMemo, useState, type ReactNode } from 'react';
 import type { IndexedDesign } from '../lib/filters';
 import { facetLabel, sourceBadge, THEME_LABELS } from '../lib/labels';
 import { ExternalIcon, FileTextIcon } from './icons';
+
+/**
+ * Some galleries hotlink-protect their CDN (e.g. cdn.lapa.ninja answers 403
+ * to any cross-site request). If a card image fails to load we retry once
+ * through a public image proxy, and fall back to a branded placeholder if
+ * even that fails — so a card never shows a broken-image icon.
+ */
+function proxyImageUrl(url: string): string {
+  try {
+    const u = new URL(url);
+    const target = `${u.host}${u.pathname}${u.search}`;
+    return `https://images.weserv.nl/?url=${encodeURIComponent(target)}&w=800&output=jpg`;
+  } catch {
+    return url;
+  }
+}
 
 const MAX_SWATCHES = 6;
 const MAX_TYPES = 2;
@@ -41,28 +57,46 @@ export const DesignCard = memo(function DesignCard({ design: d }: DesignCardProp
   const showTheme = d.theme ? themeLabel(d.theme) : '';
   const showSource = d.source ? sourceBadge(d.source) : '';
 
+  // 0 = origin, 1 = proxied retry, 2 = gave up (show placeholder)
+  const [imgStage, setImgStage] = useState<0 | 1 | 2>(0);
+  const proxied = useMemo(() => proxyImageUrl(d.imageUrl), [d.imageUrl]);
+  const handleImageError = () => setImgStage((s) => (s === 0 ? 1 : 2));
+
   return (
     <a
       href={d.link || undefined}
       target="_blank"
       rel="noopener noreferrer"
       referrerPolicy="no-referrer"
-      className="group flex flex-col overflow-hidden rounded-card border border-line bg-card
-                 transition-colors duration-200 hover:border-primary/60 focus-visible:border-primary/60"
+      className="group flex flex-col overflow-hidden rounded-card border border-primary/35 bg-card
+                 neon-glow transition-colors duration-200 hover:border-primary/80 focus-visible:border-primary"
       aria-label={`${d.name} — abrir ficha original en una pestaña nueva`}
     >
       {/* Media */}
       <div className="relative aspect-[16/10] overflow-hidden bg-band">
-        <img
-          src={d.imageUrl}
-          alt={`${d.name} — ${d.designType || 'sistema de diseño'}`}
-          loading="lazy"
-          decoding="async"
-          className="card-media h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
-        />
+        {imgStage === 2 ? (
+          <div
+            className="flex h-full w-full items-center justify-center bg-gradient-to-br from-panel via-card to-band"
+            aria-hidden
+          >
+            <span className="font-display text-4xl font-bold tracking-display text-primary/50">
+              {d.name.slice(0, 1).toUpperCase()}
+            </span>
+          </div>
+        ) : (
+          <img
+            src={imgStage === 0 ? d.imageUrl : proxied}
+            alt={`${d.name} — ${d.designType || 'sistema de diseño'}`}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            onError={handleImageError}
+            className="card-media h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+          />
+        )}
         <div
           className="pointer-events-none absolute inset-0"
-          style={{ background: 'linear-gradient(to top, #0f0a1980, transparent)' }}
+          style={{ background: 'linear-gradient(to top, #08050f80, transparent)' }}
         />
 
         {d.hasMd && (

@@ -4,7 +4,7 @@ interface EmptyStateProps {
 
 export function EmptyState({ onClearAll }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center gap-4 rounded-card border border-line bg-card px-6 py-16 text-center">
+    <div className="flex flex-col items-center gap-4 rounded-card border border-primary/35 bg-card px-6 py-16 text-center neon-glow">
       <h3 className="font-display text-xl font-semibold tracking-display text-ink">
         Sin resultados
       </h3>
@@ -32,7 +32,7 @@ export function ErrorState({ onRetry }: ErrorStateProps) {
   return (
     <div
       role="alert"
-      className="mx-auto flex max-w-xl flex-col items-center gap-4 rounded-card border border-line bg-card px-6 py-16 text-center"
+      className="mx-auto flex max-w-xl flex-col items-center gap-4 rounded-card border border-primary/35 bg-card px-6 py-16 text-center neon-glow"
     >
       <h2 className="font-display text-2xl font-bold tracking-display text-ink">
         No se pudieron cargar los datos

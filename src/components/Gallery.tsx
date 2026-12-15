@@ -37,11 +37,11 @@ export function Gallery({ gallery }: GalleryProps) {
         <div className="flex gap-10">
           {/* Desktop sticky rail */}
           <aside className="hidden w-[290px] shrink-0 lg:block">
-            <div className="scroll-slim sticky top-[100px] max-h-[calc(100vh-124px)] overflow-y-auto rounded-card border border-line bg-card px-5 pb-4 pt-5">
+            <div className="scroll-slim sticky top-[100px] max-h-[calc(100vh-124px)] overflow-y-auto rounded-card border border-primary/40 bg-card px-5 pb-4 pt-5 neon-glow">
               <h2 className="font-display text-lg font-semibold tracking-display text-ink">Filtros</h2>
               <div
                 className="mt-2 h-1 w-16 rounded-full"
-                style={{ background: 'linear-gradient(90deg, #1d928a, #7b5ea7, #e8a0b0)' }}
+                style={{ background: 'linear-gradient(90deg, #7c3aed, #a855f7, #e879f9)' }}
                 aria-hidden
               />
               <FilterPanel
