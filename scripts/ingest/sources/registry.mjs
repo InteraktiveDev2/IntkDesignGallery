@@ -12,6 +12,7 @@ import lapa from './lapa.mjs';
 import httpster from './httpster.mjs';
 import minimalgallery from './minimalgallery.mjs';
 import saaslandingpage from './saaslandingpage.mjs';
+import webdesigninspiration from './webdesigninspiration.mjs';
 
 export const SOURCES = [
   siteinspire,
@@ -20,6 +21,7 @@ export const SOURCES = [
   httpster,
   minimalgallery,
   saaslandingpage,
+  webdesigninspiration,
   {
     key: 'ecomm-design',
     label: 'ecomm.design',
@@ -38,6 +40,7 @@ export const PRIORITY = {
   httpster: 4,
   minimalgallery: 5,
   saaslandingpage: 6,
+  'webdesign-inspiration': 7,
 };
 
 export function priorityOf(rec) {
